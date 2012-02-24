@@ -29,19 +29,19 @@ Only ask for an email address when the users asks for a reply
 ```javascript
 var emailField = $( '#email' ),
 
-        toggleEmailRelevance = function() {
-            // is a reply requested?
-            var isRelevant = $( '#reply-requested-yes' ).is( ':checked' );
-            // set relevance of the email question
-            emailField.forcesRelevance( 'relevant', isRelevant );
-        }
-    ;
+    toggleEmailRelevance = function() {
+        // is a reply requested?
+        var isRelevant = $( '#reply-requested-yes' ).is( ':checked' );
+        // set relevance of the email question
+        emailField.forcesRelevance( 'relevant', isRelevant );
+    }
+;
 
-    // check relevance whenever the radio buttons are clicked
-    $( ':radio[name=replyRequested]' ).bind( 'click', toggleEmailRelevance );
+// check relevance whenever the radio buttons are clicked
+$( ':radio[name=replyRequested]' ).bind( 'click', toggleEmailRelevance );
 
-    // set the initial relevance when the form is loaded/refreshed
-    toggleEmailRelevance();
+// set the initial relevance when the form is loaded/refreshed
+toggleEmailRelevance();
 ```
 
 ## Not quite there…
@@ -57,17 +57,17 @@ There are 2 ways to solve this.
 You can intercept the `relevant` and `irrelevant` events and run the `show` and `hide` functions on the '<li>' wrapper.
 
 ```javascript
-	// show/hide entire 'question' when fields become irrelevant
-	$( '.questions > li' )
-		.bind( 'relevant', function( event ) {
-			$( this ).forcesRelevance( 'show' );
-			event.stopImmediatePropagation();
-		})
-		.bind( 'irrelevant', function( event ) {
-			$( this ).forcesRelevance( 'hide' );
-			event.stopImmediatePropagation();
-		})
-	;
+// show/hide entire 'question' when fields become irrelevant
+$( '.questions > li' )
+	.bind( 'relevant', function( event ) {
+		$( this ).forcesRelevance( 'show' );
+		event.stopImmediatePropagation();
+	})
+	.bind( 'irrelevant', function( event ) {
+		$( this ).forcesRelevance( 'hide' );
+		event.stopImmediatePropagation();
+	})
+;
 ```
 
 ### 2. Toggle relevant on the wrapper, instead of the field
@@ -78,19 +78,19 @@ It is a simple matter of making this jquery object the wrapper instead, like so:
 ```javascript
 var emailField = $( '#email' ).closest( 'li' ),
 
-        toggleEmailRelevance = function() {
-            // is a reply requested?
-            var isRelevant = $( '#reply-requested-yes' ).is( ':checked' );
-            // set relevance of the email question
-            emailField.forcesRelevance( 'relevant', isRelevant );
-        }
-    ;
+    toggleEmailRelevance = function() {
+        // is a reply requested?
+        var isRelevant = $( '#reply-requested-yes' ).is( ':checked' );
+        // set relevance of the email question
+        emailField.forcesRelevance( 'relevant', isRelevant );
+    }
+;
 
-    // check relevance whenever the radio buttons are clicked
-    $( ':radio[name=replyRequested]' ).bind( 'click', toggleEmailRelevance );
+// check relevance whenever the radio buttons are clicked
+$( ':radio[name=replyRequested]' ).bind( 'click', toggleEmailRelevance );
 
-    // set the initial relevance when the form is loaded/refreshed
-    toggleEmailRelevance();
+// set the initial relevance when the form is loaded/refreshed
+toggleEmailRelevance();
 ```
 
 ## Summary
