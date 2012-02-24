@@ -1,25 +1,29 @@
 Only ask for an email address when the users asks for a reply
 
 ```html
-<li>
-    <fieldset>
-        <legend>
-            <span class="label">Would you like a reply?</span>
-            <abbr title="(required)">*</abbr>
-        </legend>
-        <ul class="choices">
-           <li><input type="radio" name="replyRequested" id="reply-requested-yes" value="yes" /><label for="reply-requested-yes">Yes</label></li>
-           <li><input type="radio" name="replyRequested" id="reply-requested-no" value="no" /><label for="reply-requested-no">No</label></li>
-        </ul>
-    </fieldset>
-<li>
-<li>
-    <label for="email">
-        <span class="label">Email</span>
-        <abbr title="(required)">
-    </label>
-    <input type="email" id="customer-email" name="emailField" required="required" size="40" />
-</li>
+<ol class="questions">
+    …
+    <li>
+        <fieldset>
+            <legend>
+                <span class="label">Would you like a reply?</span>
+                <abbr title="(required)">*</abbr>
+            </legend>
+            <ul class="choices">
+               <li><input type="radio" name="replyRequested" id="reply-requested-yes" value="yes" /><label for="reply-requested-yes">Yes</label></li>
+               <li><input type="radio" name="replyRequested" id="reply-requested-no" value="no" /><label for="reply-requested-no">No</label></li>
+            </ul>
+        </fieldset>
+    <li>
+    <li>
+        <label for="email">
+            <span class="label">Email</span>
+            <abbr title="(required)">
+        </label>
+        <input type="email" id="customer-email" name="emailField" required="required" size="40" />
+    </li>
+    …
+</ol>
 ```
 
 ```javascript
@@ -90,4 +94,6 @@ var emailField = $( '#email' ).closest( 'li' ),
 ```
 
 ## Summary
-Option 2 is probably easier for most situations, but the choice is yours! Often when scripting with forms, you are already accessing and/or modifying the actual input elements and it’s easier to just toggle relevance on those existing objects. In this case, the code shown in Option 1 needs only be included once and can be used across an entire website to catch this situation every time.
+Option 2 is probably easier for most situations, but the choice is yours! Often when scripting with forms, you are already accessing and/or modifying the actual input elements and it’s easier to just toggle relevance on those existing objects. In this case, the code shown in Option 1 needs only be included once and can be used across an entire website to handle this situation.
+
+Or you could use both.
