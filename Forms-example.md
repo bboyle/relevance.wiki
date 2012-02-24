@@ -2,7 +2,7 @@ Only ask for an email address when the users asks for a reply
 
 ```html
 <ol class="questions">
-    …
+    ...
     <li>
         <fieldset>
             <legend>
@@ -22,7 +22,7 @@ Only ask for an email address when the users asks for a reply
         </label>
         <input type="email" id="customer-email" name="emailField" required="required" size="40" />
     </li>
-    …
+    ...
 </ol>
 ```
 
@@ -48,7 +48,7 @@ var emailField = $( '#email' ),
 
 You will notice that relevance is being toggled on `#email`. This is the text field for the email address, but does not include the label. If we leave it like this, the text box will be shown and hidden but the label will always be visible.
 
-We really want to show/hide the entire "question"—that is, the `<li>` element that wraps the label and the input.
+We really want to show/hide the entire "question"—that is, the `li` element that wraps the label and the input.
 
 There are 2 ways to solve this.
 
