@@ -96,4 +96,4 @@ toggleEmailRelevance();
 ## Summary
 Option 2 is probably easier for most situations, but the choice is yours! Often when scripting with forms, you are already accessing and/or modifying the actual input elements and it’s easier to just toggle relevance on those existing objects. In this case, the code shown in Option 1 needs only be included once and can be used across an entire website to handle this situation.
 
-Or you could use both.
+You can use both if you like.
