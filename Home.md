@@ -1,4 +1,4 @@
-* [Readme](https://github.com/Forces/relevance/blob/master/Readme.md)
-* [API](API)
-* [Events](Events)
-* [Form example](Forms example)
+* [Readme](blob/master/Readme.md)
+* [API](wiki/API)
+* [Events](wiki/Events)
+* [Form example](wiki/Forms example)
