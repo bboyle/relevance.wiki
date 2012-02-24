@@ -48,13 +48,13 @@ toggleEmailRelevance();
 
 You will notice that relevance is being toggled on `#email`. This is the text field for the email address, but does not include the label. If we leave it like this, the text box will be shown and hidden but the label will always be visible.
 
-We really want to show/hide the entire "question"—that is, the `li` element that wraps the label and the input.
+We really want to show/hide the entire "question"—that is, the `<li>` element that wraps the label and the input.
 
 There are 2 ways to solve this.
 
 ### 1. Intercept events
 
-You can intercept the `relevant` and `irrelevant` events and run the `show` and `hide` functions on the '<li>' wrapper.
+You can intercept the `relevant` and `irrelevant` events and run the `show` and `hide` functions on the `<li>` wrapper.
 
 ```javascript
 // show/hide entire 'question' when fields become irrelevant
