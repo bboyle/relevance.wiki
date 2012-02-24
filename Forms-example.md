@@ -1,4 +1,4 @@
-## Only ask for an email address when the users asks for a reply
+Only ask for an email address when the users asks for a reply
 
 ```html
 <li>
@@ -40,7 +40,7 @@ var emailField = $( '#email' ),
     toggleEmailRelevance();
 ```
 
-### Not quite there…
+## Not quite there…
 
 You will notice that relevance is being toggled on `#email`. This is the text field for the email address, but does not include the label. If we leave it like this, the text box will be shown and hidden but the label will always be visible.
 
@@ -48,7 +48,7 @@ We really want to show/hide the entire "question"—that is, the `<li>` element 
 
 There are 2 ways to solve this.
 
-#### 1. Intercept events
+### 1. Intercept events
 
 You can intercept the `relevant` and `irrelevant` events and run the `show` and `hide` functions on the '<li>' wrapper.
 
@@ -66,7 +66,7 @@ You can intercept the `relevant` and `irrelevant` events and run the `show` and 
 	;
 ```
 
-#### 2. Toggle relevant on the wrapper, instead of the field
+### 2. Toggle relevant on the wrapper, instead of the field
 
 In the original code, `emailField` is `$( '#email' )` which is just the textbox.
 It is a simple matter of making this jquery object the wrapper instead, like so: 
@@ -89,4 +89,5 @@ var emailField = $( '#email' ).closest( 'li' ),
     toggleEmailRelevance();
 ```
 
-Option 2 is probably easier for most situations, but the choice is yours!
+## Summary
+Option 2 is probably easier for most situations, but the choice is yours! Often when scripting with forms, you are already accessing and/or modifying the actual input elements and it’s easier to just toggle relevance on those existing objects. In this case, the code shown in Option 1 needs only be included once and can be used across an entire website to catch this situation every time.
