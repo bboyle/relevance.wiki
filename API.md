@@ -26,3 +26,101 @@ indicates an element should be made irrelevant (hidden). No change for irrelevan
 3. adds `@hidden` attribute
 4. adds `aria-hidden`
 5. fires event `irrelevant-done`
+
+## .forcesRelevance( 'relevantWhen', _config_ )
+
+Specify a form control and value that will become the toggle for the matched objects.
+The matched object and form controls must be in the same `<form>` element.
+
+_options_ is an object that specifies the form control and the value(s) required for the object to be relevant.
+
+| Config      | Description                                                                         |
+|-------------|-------------------------------------------------------------------------------------|
+| `name`      | The `@name` of the form control                                                     |
+| `id`        | The  `@id` of the form control                                                      |
+| `container` | A jquery selector for an element that contains the form control                     |
+| `value`     | The `value` that indicates the object is relevant                                   |
+| `values`    | An array of values—the element will be relevant if any of these values are selected |
+
+The form control can be identified by `@name`, `@id` or a jquery selector for the parent.
+It must be a ‘choice’ control: radio buttons, checkboxes or select lists.
+
+### Nested relevance is supported
+
+Nested relevance is supported with `relevantWhen`. The form control that controls relevance must be relevant itself. For example, if a form has the following 3 questions:
+
+1. do you like ice cream?
+2. what is your favourite flavour? (only relevant if ‘yes’ is selected)
+3. do you like chocolate toppping? (only relevant if ‘vanilla’ is selected)
+
+If the user says "yes", they will be asked their favourite flavour.
+If they answer "vanilla", they will be asked if they like chocolate topping.
+If they then change their answer to the first question to "no", the 2nd question is hidden.
+Because the 2nd question is no longer relevant, the 3rd question is also hidden.
+
+## .forcesRelevance( 'instructions', [ _options_ ] )
+
+For forms that follow specific markup patterns and include text instructions describing relevance…
+This method will initialise those forms with the relevance behaviour. A shortcut to calling the `relevantWhen` method for each item within the form.
+
+Instructions must be in the format:
+1. If you chose '_value_' above (example: If you chose ‘vanilla’ above)
+2. If different to _label_ (example: _If different to home address_)
+
+By default, instructions are found within an element with the class `.relevance` for a given question. Questions are identified by the selector `.questions > li`
+
+You can change this selectors using the `options` parameter.
+Example:
+
+```javascript
+{
+	instructionSelector : '.relevancy',
+	questionSelector : '.Choice, .Text, .group'
+}
+```
+
+### Default markup patterns
+
+```html
+<ol class="questions">
+	<li>
+		<label for="foo">
+			<span class="label">Foo</span>
+		</label>
+		<select id="foo" name="foo">
+			<option selected="selected">Foo</option>
+			<option>Bar</option>
+		</select>
+	</li>
+	<li>
+		<label for="bar">
+			<span class="label">Bar</span>
+			<small class="relevance">(If you chose ‘Bar’ above)</small>
+		</label>
+		<select id="bar" name="bar">
+			<option>Bar</option>
+			<option selected="selected">Baz</option>
+		</select>
+	</li>
+	<li>
+		<label for="baz">
+			<span class="label">Baz</span>
+			<small class="relevance">(If you chose ‘Baz’ above)</small>
+		</label>
+		<input id="baz" />
+	</li>
+
+</ol>
+```
+
+Given the above markup, `$( 'form' ).forcesRelevance( 'instructions' );` is a shortcut for:
+
+```javascript
+$( '#bar' ).closest( '.questions > li' ).forcesRelevance( 'relevantWhen', { name: 'foo', value: 'Bar' });
+$( '#baz' ).closest( '.questions > li' ).forcesRelevance( 'relevantWhen', { name: 'bar', value: 'Baz' });
+```
+
+The _value_ is provided in the instruction and must be enclosed in quotes.
+The script will look for a question that has that value in the form above the current matched object.
+
+_Please ask a question if you want to understand this. I know these instructions could be better._
