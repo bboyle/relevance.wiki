@@ -32,7 +32,7 @@ indicates an element should be made irrelevant (hidden). No change for irrelevan
 Specify a form control and value that will become the toggle for the matched objects.
 The matched object and form controls must be in the same `<form>` element.
 
-_options_ is an object that specifies the form control and the value(s) required for the object to be relevant.
+_config_ is an object that specifies the form control and the value(s) required for the object to be relevant.
 
 | Config      | Description                                                                         |
 |-------------|-------------------------------------------------------------------------------------|
@@ -43,7 +43,7 @@ _options_ is an object that specifies the form control and the value(s) required
 | `values`    | An array of values—the element will be relevant if any of these values are selected |
 
 The form control can be identified by `@name`, `@id` or a jquery selector for the parent.
-It must be a ‘choice’ control: radio buttons, checkboxes or select lists.
+It must be a ‘choice’ control: radio buttons, checkboxes or select lists, and it must have a `name` attribute (even though you don't need to specify it in the method call).
 
 ### Nested relevance is supported
 
@@ -56,7 +56,8 @@ Nested relevance is supported with `relevantWhen`. The form control that control
 If the user says "yes", they will be asked their favourite flavour.
 If they answer "vanilla", they will be asked if they like chocolate topping.
 If they then change their answer to the first question to "no", the 2nd question is hidden.
-Because the 2nd question is no longer relevant, the 3rd question is also hidden.
+Because the 2nd question is no longer relevant, the 3rd question will also be hidden.
+If they change their mind again and say "yes", question 2 will become relevant again. Web browsers remember the form state, so "vanilla" will still be selected and the 3rd question will become relevant again too.
 
 ## .forcesRelevance( 'instructions', [ _options_ ] )
 
@@ -64,12 +65,13 @@ For forms that follow specific markup patterns and include text instructions des
 This method will initialise those forms with the relevance behaviour. A shortcut to calling the `relevantWhen` method for each item within the form.
 
 Instructions must be in the format:
+
 1. If you chose '_value_' above (example: If you chose ‘vanilla’ above)
 2. If different to _label_ (example: _If different to home address_)
 
 By default, instructions are found within an element with the class `.relevance` for a given question. Questions are identified by the selector `.questions > li`
 
-You can change this selectors using the `options` parameter.
+You can change these selectors using the `options` parameter.
 Example:
 
 ```javascript
