@@ -125,4 +125,4 @@ $( '#baz' ).closest( '.questions > li' ).forcesRelevance( 'relevantWhen', { name
 The _value_ is provided in the instruction and must be enclosed in quotes.
 The script will look for a question that has that value in the form above the current matched object.
 
-_Please ask a question if you want to understand this. I know these instructions could be better._
+The `instructions` method is intended to support a light-weight HTML API for situations where it is easy to control the HTML but difficult to author javascript—for example, supporting writers who are not web developers by trade. There is an added benefit of providing guidance to users filling out the form who may have javascript disabled (you will require appropriate server-side handling of form submissions), and supports printing of forms for offline use.
