@@ -1,17 +1,17 @@
-Use `.forcesRelevant( 'relevant', boolean )` to toggle relevance. This will check if elements in the matched set are changing state, and if they are, fire the appropriate [event](Events).
+Use `.relevance( 'relevant', boolean )` to toggle relevance. This will check if elements in the matched set are changing state, and if they are, fire the appropriate [event](Events).
 
-In most cases, you will not need to use `.forcesRelevant( 'show' )` or `.forcesRelevant( 'hide' )`. There is a default event listener bound to `document` that will invoke show and hide based on relevant/irrelevant events. However, you will need to intercept these events if you wish to show/hide a parent or ancestor element. See [forms example](Forms example).
+In most cases, you will not need to use `.relevance( 'show' )` or `.relevance( 'hide' )`. There is a default event listener bound to `document` that will invoke show and hide based on relevant/irrelevant events. However, you will need to intercept these events if you wish to show/hide a parent or ancestor element. See [forms example](Forms example).
 
 
-## .forcesRelevance( 'relevant', true )
+## .relevance( 'relevant', true )
 
 indicates an element should be made relevant (shown). No change for relevant elements, irrelevant elements will trigger a `relevant` event.
 
-## .forcesRelevance( 'relevant', false )
+## .relevance( 'relevant', false )
 
 indicates an element should be made irrelevant (hidden). No change for irrelevant elements, relevant elements will trigger an `irrelevant` event.
 
-## .forcesRelevance( 'show' )
+## .relevance( 'show' )
 
 1. enables descendent form elements and self
 2. removes `@hidden` attribute
@@ -19,7 +19,7 @@ indicates an element should be made irrelevant (hidden). No change for irrelevan
 4. shows the element (uses a `slideDown` transition)
 5. fires event `relevant-done`
 
-## .forcesRelevance( 'hide' )
+## .relevance( 'hide' )
 
 1. hides element (no animation, hiding is immediate)
 2. disables descendent form fields and self (if a form field)
@@ -27,7 +27,7 @@ indicates an element should be made irrelevant (hidden). No change for irrelevan
 4. adds `aria-hidden`
 5. fires event `irrelevant-done`
 
-## .forcesRelevance( 'relevantWhen', _config_ )
+## .relevance( 'relevantWhen', _config_ )
 
 Specify a form control and value that will become the toggle for the matched objects.
 The matched object and form controls must be in the same `<form>` element.
@@ -59,7 +59,7 @@ If they then change their answer to the first question to "no", the 2nd question
 Because the 2nd question is no longer relevant, the 3rd question will also be hidden.
 If they change their mind again and say "yes", question 2 will become relevant again. Web browsers remember the form state, so "vanilla" will still be selected and the 3rd question will become relevant again too.
 
-## .forcesRelevance( 'instructions', [ _options_ ] )
+## .relevance( 'instructions', [ _options_ ] )
 
 For forms that follow specific markup patterns and include text instructions describing relevance…
 This method will initialise those forms with the relevance behaviour. A shortcut to calling the `relevantWhen` method for each item within the form.
@@ -115,11 +115,11 @@ Example:
 </ol>
 ```
 
-Given the above markup, `$( 'form' ).forcesRelevance( 'instructions' );` is a shortcut for:
+Given the above markup, `$( 'form' ).relevance( 'instructions' );` is a shortcut for:
 
 ```javascript
-$( '#bar' ).closest( '.questions > li' ).forcesRelevance( 'relevantWhen', { name: 'foo', value: 'Bar' });
-$( '#baz' ).closest( '.questions > li' ).forcesRelevance( 'relevantWhen', { name: 'bar', value: 'Baz' });
+$( '#bar' ).closest( '.questions > li' ).relevance( 'relevantWhen', { name: 'foo', value: 'Bar' });
+$( '#baz' ).closest( '.questions > li' ).relevance( 'relevantWhen', { name: 'bar', value: 'Baz' });
 ```
 
 The _value_ is provided in the instruction and must be enclosed in quotes.

@@ -33,7 +33,7 @@ var emailField = $( '#email' ),
         // is a reply requested?
         var isRelevant = $( '#reply-requested-yes' ).is( ':checked' );
         // set relevance of the email question
-        emailField.forcesRelevance( 'relevant', isRelevant );
+        emailField.relevance( 'relevant', isRelevant );
     }
 ;
 
@@ -60,11 +60,11 @@ You can intercept the `relevant` and `irrelevant` events and run the `show` and 
 // show/hide entire 'question' when fields become irrelevant
 $( '.questions > li' )
 	.bind( 'relevant', function( event ) {
-		$( this ).forcesRelevance( 'show' );
+		$( this ).relevance( 'show' );
 		event.stopImmediatePropagation();
 	})
 	.bind( 'irrelevant', function( event ) {
-		$( this ).forcesRelevance( 'hide' );
+		$( this ).relevance( 'hide' );
 		event.stopImmediatePropagation();
 	})
 ;
@@ -82,7 +82,7 @@ var emailField = $( '#email' ).closest( 'li' ),
         // is a reply requested?
         var isRelevant = $( '#reply-requested-yes' ).is( ':checked' );
         // set relevance of the email question
-        emailField.forcesRelevance( 'relevant', isRelevant );
+        emailField.relevance( 'relevant', isRelevant );
     }
 ;
 
